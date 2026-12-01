@@ -25,7 +25,7 @@ LINE = colors.HexColor("#EADCC8")
 SUCCESS = colors.HexColor("#2F7A4D")
 DANGER = colors.HexColor("#B3261E")
 
-VERSION = "v1.0 - 30 Nov 2026"
+VERSION = "v1.1 - 1 Dec 2026"
 OUT = Path(__file__).resolve().parents[1] / "KismatBadlo-Project-Plan.pdf"
 
 # ---------- Styles ----------
@@ -296,13 +296,14 @@ story += [P("4. Tools on the Mac", "h1"),
                  ["PostgreSQL 16", "Database", "Installed"],
                  ["Homebrew", "Installs other tools", "Installed"],
                  ["Java 17 (Corretto)", "Android builds need JDK 17", "Installed"],
-                 ["Watchman", "Watches files so the app reloads fast", "<font color='#B3261E'><b>TO INSTALL</b></font>"],
-                 ["CocoaPods", "iOS library manager", "<font color='#B3261E'><b>TO INSTALL</b></font>"],
-                 ["Expo Go (on phone)", "Run the app on a real phone", "<font color='#B3261E'><b>TO INSTALL</b></font>"]],
+                 ["Watchman", "Watches files so the app reloads fast", "Installed (1 Dec 2026)"],
+                 ["CocoaPods", "iOS library manager", "Installed (1 Dec 2026)"],
+                 ["Expo Go (on phone)", "Run the app on a real phone", "Installed (1 Dec 2026)"],
+                 ["DBeaver", "Look inside the database", "Installed"]],
                 [40 * mm, 65 * mm, 65 * mm]),
-          Spacer(1, 8),
-          P("Install the missing Mac tools:", "h2"),
-          code("brew install watchman cocoapods"),
+          Spacer(1, 6),
+          callout("<b>Tip:</b> if CocoaPods warns about UTF-8, run "
+                  "<font face='Courier'>echo 'export LANG=en_US.UTF-8' &gt;&gt; ~/.zshrc</font>"),
           Spacer(1, 6),
           callout("<b>Disk space:</b> simulators and emulators take 20-30 GB. Keep at least "
                   "25 GB free."),
@@ -392,19 +393,23 @@ story += [P("API (through the gateway)", "h2"),
                  ["POST /auth/logout", "{ refreshToken }", "{ ok }"]],
                 [48 * mm, 50 * mm, 72 * mm]),
           P("Steps", "h2")]
-story += checklist([
-    "1.1 Install missing tools (Watchman, CocoaPods, Expo Go).",
-    "1.2 Create the monorepo folders, README, .gitignore, .env.example.",
-    "1.3 Docker Compose with Postgres + Redis running.",
-    "1.4 auth-service: send OTP (fake 123456 in dev), store hashed OTP in Redis for 5 min.",
-    "1.5 auth-service: verify OTP, create user if new, return JWT tokens.",
-    "1.6 auth-service: refresh + logout; rate limits (see section 12).",
-    "1.7 api-gateway: route /auth/* and check JWT on protected routes.",
-    "1.8 Mobile: Expo app with design tokens, Baloo 2 + Mukta fonts, English/Hindi.",
-    "1.9 Mobile: three screens wired to the API; tokens saved in SecureStore.",
-    "1.10 Tests for auth-service (happy path, wrong code, expired code, too many tries).",
-    "1.11 Real SMS test with a provider (needs parent's account + DLT).",
-])
+story += [P("Order changed on 1 Dec 2026: the app (1.8, 1.9) now comes right after 1.5, so we "
+            "see login working on a real phone sooner. Until 1.7 is done the app talks to "
+            "auth-service directly.", "small")]
+story += [Paragraph(t, S["bullet"], bulletText=b) for b, t in [
+    ("[x]", "1.1 Install missing tools (Watchman, CocoaPods, Expo Go)."),
+    ("[x]", "1.2 Create the monorepo folders, README, .gitignore, .env.example."),
+    ("[x]", "1.3 Docker Compose with Postgres + Redis running (ports 5433 / 6380)."),
+    ("[x]", "1.4 auth-service: NestJS 12 + Prisma 7 + users table; send OTP (fake 123456 in "
+            "dev), hashed OTP in Redis for 5 min, rate limits, validation."),
+    ("[  ]", "1.5 auth-service: verify OTP, create user if new, return JWT tokens."),
+    ("[  ]", "1.8 Mobile: Expo app with design tokens, Baloo 2 + Mukta fonts, English/Hindi."),
+    ("[  ]", "1.9 Mobile: Language, Mobile, OTP screens wired to auth-service; tokens in SecureStore."),
+    ("[  ]", "1.6 auth-service: refresh + logout."),
+    ("[  ]", "1.7 api-gateway: route /auth/* and check JWT; the app switches to the gateway."),
+    ("[  ]", "1.10 Tests for auth-service (happy path, wrong code, expired code, too many tries)."),
+    ("[  ]", "1.11 Real SMS test with a provider (needs parent's account + DLT)."),
+]]
 story += [P("Done when", "h2"),
           callout("A new user opens the app on a real phone, enters a number, types 123456 "
                   "(dev), lands on a “logged in” screen, closes and reopens the app "
@@ -590,7 +595,7 @@ story += [P("15. Progress tracker", "h1"),
           P("Update the status here every time a phase moves forward."),
           table([["Phase", "What", "Status", "Started", "Finished"],
                  ["0", "Planning, design review, tools check", "Done", "30 Nov 2026", "30 Nov 2026"],
-                 ["1", "Login &amp; registration", "Next up", "", ""],
+                 ["1", "Login &amp; registration (1.1-1.4 done, 1.5 next)", "In progress", "1 Dec 2026", ""],
                  ["2", "Save user details", "Not started", "", ""],
                  ["3", "Horoscope", "Not started", "", ""],
                  ["4+", "Later phases (section 11)", "Not started", "", ""]],
@@ -605,6 +610,12 @@ story += [P("15. Progress tracker", "h1"),
                  ["30 Nov 2026", "Build order: login -> user details -> horoscope", "Requested phases"],
                  ["30 Nov 2026", "Fake OTP 123456 in dev, real SMS later", "Free to develop; DLT needs adult"],
                  ["30 Nov 2026", "Parent owns all paid / store accounts", "Stores require 18+"],
+                 ["1 Dec 2026", "Docker ports 5433 (Postgres), 6380 (Redis)", "Mac already runs its own Redis on 6379"],
+                 ["1 Dec 2026", "One database per service: auth_db, user_db, horoscope_db", "Services never share tables"],
+                 ["1 Dec 2026", "NestJS 12 (ES modules: imports end in .js)", "Latest version from the Nest CLI"],
+                 ["1 Dec 2026", "Removed @nestjs/observe from the template", "Paid cloud monitoring; not needed"],
+                 ["1 Dec 2026", "Prisma 7 (not TypeORM, not Prisma 8 yet)", "Easier to learn, typed queries; 8 is still in testing"],
+                 ["1 Dec 2026", "App right after 1.5; gateway later", "See login on a real phone sooner"],
                  ["(open)", "Ephemeris library + horoscope text source", "Decide before Phase 3"]],
                 [26 * mm, 74 * mm, 70 * mm])]
 
