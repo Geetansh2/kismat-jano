@@ -1,11 +1,15 @@
 import { Controller, Get } from '@nestjs/common';
+import { PrismaService } from './prisma/prisma.service.js';
 
 @Controller()
 export class AppController {
-  // GET http://localhost:3001/health
-  // Every service gets a /health URL so we can check it is alive.
+  // NestJS gives us PrismaService automatically ("dependency injection")
+  constructor(private readonly prisma: PrismaService) {}
+
   @Get('health')
-  health() {
-    return { service: 'auth-service', status: 'ok' };
+  async health() {
+    await this.prisma.$queryRaw`SELECT 1`;          // can we reach the database?
+    const users = await this.prisma.user.count();   // how many users exist?
+    return { service: 'auth-service', status: 'ok', database: 'ok', users };
   }
 }

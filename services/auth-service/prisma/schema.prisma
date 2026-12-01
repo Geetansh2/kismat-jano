@@ -1,0 +1,20 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// One row per person who has logged in.
+model User {
+  id          String    @id @default(uuid())        // unique ID, made automatically
+  phone       String    @unique                     // +919876543210 — no duplicates
+  createdAt   DateTime  @default(now()) @map("created_at")
+  lastLoginAt DateTime? @map("last_login_at")       // ? = can be empty
+
+  @@map("users")                                    // table name in Postgres
+}

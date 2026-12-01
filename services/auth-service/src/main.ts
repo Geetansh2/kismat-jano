@@ -1,8 +1,12 @@
+import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 
-async function main() {
+async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  // Check every request body against its DTO rules; reject unknown fields
+  app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }));
 
   // auth-service lives on port 3001 (see plan section 6)
   const port = process.env.PORT ?? 3001;
@@ -10,4 +14,4 @@ async function main() {
 
   console.log(`auth-service running on http://localhost:${port}`);
 }
-await main();
+await bootstrap();
