@@ -22,7 +22,7 @@ export function Logo() {
           />
         ))}
       </Svg>
-      <Text style={styles.name}>KismatBadlo</Text>
+      <Text style={styles.name}>KismatJano</Text>
     </View>
   );
 }

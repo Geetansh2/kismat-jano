@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "KismatBadlo",
-    "slug": "KismatBadlo",
+    "name": "KismatJano",
+    "slug": "KismatJano",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "KismatBadlo",
+    "scheme": "KismatJano",
     "userInterfaceStyle": "light",
     "ios": {
       "icon": "./assets/expo.icon"
