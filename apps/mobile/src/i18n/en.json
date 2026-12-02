@@ -9,5 +9,31 @@
     "and": "and",
     "privacy": "Privacy Policy"
   },
-  "comingSoon": "Coming in step 1.9"
+  "phone": {
+    "title": "Enter your mobile\nnumber",
+    "subtitle": "We'll send a 6-digit code by SMS to verify it's you.",
+    "label": "Mobile number",
+    "neverShown": "Your number is never shown to anyone.",
+    "privacy": "Your birth details and chats are private and encrypted. You can delete your account anytime.",
+    "getOtp": "Get OTP",
+    "smsCharges": "Standard SMS charges may apply"
+  },
+  "otp": {
+    "title": "Verify your number",
+    "sentTo": "Enter the code sent to",
+    "change": "Change",
+    "label": "6-digit code",
+    "didntGet": "Didn't get it?",
+    "resendIn": "Resend in {{time}}",
+    "resend": "Resend code",
+    "verify": "Verify & continue",
+    "autoFill": "The code fills in automatically on most phones"
+  },
+  "home": {
+    "namaste": "Namaste 🙏",
+    "loggedInAs": "You're logged in as",
+    "newUser": "Welcome! Next we'll ask for your birth details (Phase 2).",
+    "returningUser": "Welcome back!",
+    "logout": "Log out"
+  }
 }
