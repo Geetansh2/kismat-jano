@@ -1,9 +1,9 @@
-name: kismatbadlo
+name: kismatjano
 
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: kb-postgres
+    container_name: kj-postgres
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -19,7 +19,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: kb-redis
+    container_name: kj-redis
     ports:
       - "${REDIS_PORT}:6379"
     healthcheck:
