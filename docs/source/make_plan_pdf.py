@@ -1,5 +1,5 @@
 """
-Builds docs/KismatBadlo-Project-Plan.pdf, the plan we follow.
+Builds docs/KismatJano-Project-Plan.pdf, the plan we follow.
 To change the plan: edit this file, then run (from the repo root):
     python3 docs/source/make_plan_pdf.py
 Needs:  pip install reportlab
@@ -25,8 +25,8 @@ LINE = colors.HexColor("#EADCC8")
 SUCCESS = colors.HexColor("#2F7A4D")
 DANGER = colors.HexColor("#B3261E")
 
-VERSION = "v1.1 - 1 Dec 2026"
-OUT = Path(__file__).resolve().parents[1] / "KismatBadlo-Project-Plan.pdf"
+VERSION = "v1.2 - 2 Dec 2026"
+OUT = Path(__file__).resolve().parents[1] / "KismatJano-Project-Plan.pdf"
 
 # ---------- Styles ----------
 base = dict(fontName="Helvetica", textColor=INK, leading=15, fontSize=10.5)
@@ -189,7 +189,7 @@ def on_page(c, doc):
         c.rect(0, A4[1] - 6, A4[0], 6, fill=1, stroke=0)
         c.setFont("Helvetica", 8)
         c.setFillColor(MUTED)
-        c.drawString(20 * mm, 12 * mm, f"KismatBadlo Project Plan  ·  {VERSION}")
+        c.drawString(20 * mm, 12 * mm, f"KismatJano Project Plan  ·  {VERSION}")
         c.drawRightString(A4[0] - 20 * mm, 12 * mm, f"Page {doc.page}")
     c.restoreState()
 
@@ -199,7 +199,7 @@ story = []
 
 # Cover
 story += [Spacer(1, 55 * mm),
-          P("KismatBadlo", "title"),
+          P("KismatJano", "title"),
           Spacer(1, 4),
           P("Project Plan &amp; Build Guide", "sub"),
           Spacer(1, 10),
@@ -210,7 +210,7 @@ story += [Spacer(1, 55 * mm),
                   "a decision, we update this PDF first (bump the version) and then write code."),
           Spacer(1, 30 * mm),
           P(f"Version: {VERSION}", "small"),
-          P("Design source: KismatBadloFinalDesign.pdf (22 screens)", "small"),
+          P("Design source: KismatBadloFinalDesign.pdf (old name) (22 screens)", "small"),
           PageBreak()]
 
 # Contents
@@ -226,7 +226,7 @@ story.append(PageBreak())
 
 # 1
 story += [P("1. What we are building", "h1"),
-          P("<b>KismatBadlo</b> - “Your kundli, explained simply.” Daily guidance and "
+          P("<b>KismatJano</b> - “Your kundli, explained simply.” Daily guidance and "
             "honest answers from an AI astrologer (Tara) that reads the user's birth chart. "
             "Available in English and Hindi."),
           P("Screens in the design (22 pages):", "h2"),
@@ -351,8 +351,8 @@ story += [P("6. Architecture (microservices)", "h1"),
 
 # 7
 story += [P("7. Code folder layout", "h1"),
-          P("Everything lives in one Git repo (a <b>monorepo</b>): <font face='Courier'>kundli-badlo</font>."),
-          code("""kundli-badlo/
+          P("Everything lives in one Git repo (a <b>monorepo</b>): <font face='Courier'>kismat-jano</font>."),
+          code("""kismat-jano/
   apps/
     mobile/                 React Native + Expo app
   services/
@@ -366,7 +366,7 @@ story += [P("7. Code folder layout", "h1"),
   infra/
     docker-compose.yml      Starts Postgres, Redis and all services
   docs/
-    KismatBadlo-Project-Plan.pdf   <- this file
+    KismatJano-Project-Plan.pdf   <- this file
     source/make_plan_pdf.py        <- edit this to update the plan
   .env.example              List of settings (no real secrets)
   README.md"""),
@@ -402,10 +402,11 @@ story += [Paragraph(t, S["bullet"], bulletText=b) for b, t in [
     ("[x]", "1.3 Docker Compose with Postgres + Redis running (ports 5433 / 6380)."),
     ("[x]", "1.4 auth-service: NestJS 12 + Prisma 7 + users table; send OTP (fake 123456 in "
             "dev), hashed OTP in Redis for 5 min, rate limits, validation."),
-    ("[  ]", "1.5 auth-service: verify OTP, create user if new, return JWT tokens."),
-    ("[  ]", "1.8 Mobile: Expo app with design tokens, Baloo 2 + Mukta fonts, English/Hindi."),
-    ("[  ]", "1.9 Mobile: Language, Mobile, OTP screens wired to auth-service; tokens in SecureStore."),
-    ("[  ]", "1.6 auth-service: refresh + logout."),
+    ("[x]", "1.5 auth-service: verify OTP, create user if new, return JWT tokens."),
+    ("[x]", "1.8 Mobile: Expo app with design tokens, Baloo 2 + Mukta fonts, English/Hindi."),
+    ("[x]", "1.9 Mobile: Language, Mobile, OTP screens wired to auth-service; tokens in SecureStore. "
+            "(Real-phone test waits for an Expo account; tested in browser + iOS Simulator.)"),
+    ("[x]", "1.6 auth-service: refresh token rotation, theft detection, server logout."),
     ("[  ]", "1.7 api-gateway: route /auth/* and check JWT; the app switches to the gateway."),
     ("[  ]", "1.10 Tests for auth-service (happy path, wrong code, expired code, too many tries)."),
     ("[  ]", "1.11 Real SMS test with a provider (needs parent's account + DLT)."),
@@ -595,7 +596,7 @@ story += [P("15. Progress tracker", "h1"),
           P("Update the status here every time a phase moves forward."),
           table([["Phase", "What", "Status", "Started", "Finished"],
                  ["0", "Planning, design review, tools check", "Done", "30 Nov 2026", "30 Nov 2026"],
-                 ["1", "Login &amp; registration (1.1-1.4 done, 1.5 next)", "In progress", "1 Dec 2026", ""],
+                 ["1", "Login &amp; registration (1.1-1.6, 1.8, 1.9 done; 1.7 next)", "In progress", "1 Dec 2026", ""],
                  ["2", "Save user details", "Not started", "", ""],
                  ["3", "Horoscope", "Not started", "", ""],
                  ["4+", "Later phases (section 11)", "Not started", "", ""]],
@@ -616,11 +617,14 @@ story += [P("15. Progress tracker", "h1"),
                  ["1 Dec 2026", "Removed @nestjs/observe from the template", "Paid cloud monitoring; not needed"],
                  ["1 Dec 2026", "Prisma 7 (not TypeORM, not Prisma 8 yet)", "Easier to learn, typed queries; 8 is still in testing"],
                  ["1 Dec 2026", "App right after 1.5; gateway later", "See login on a real phone sooner"],
+                 ["2 Dec 2026", "Work on branches, merge with GitHub pull requests", "Safe history; review before main"],
+                 ["2 Dec 2026", "Refresh tokens rotate; reusing an old one logs out everywhere", "Detects stolen tokens"],
+                 ["2 Dec 2026", "Renamed KismatBadlo to KismatJano everywhere (app, DB user, folder, repo)", "New product name"],
                  ["(open)", "Ephemeris library + horoscope text source", "Decide before Phase 3"]],
                 [26 * mm, 74 * mm, 70 * mm])]
 
 doc = SimpleDocTemplate(str(OUT), pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm,
                         topMargin=20 * mm, bottomMargin=20 * mm,
-                        title="KismatBadlo Project Plan", author="KismatBadlo team")
+                        title="KismatJano Project Plan", author="KismatJano team")
 doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
 print("Wrote", OUT)
